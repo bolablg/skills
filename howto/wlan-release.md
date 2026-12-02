@@ -1,5 +1,27 @@
 # Wlan Studio release record
 
+## 0.9.0: Agent Builder collection release
+
+Published [v0.9.0](https://github.com/bolablg/skills/releases/tag/v0.9.0)
+on 2 December 2026 from `main` commit `3be8b89`, after
+[contributor integration](https://github.com/bolablg/skills/pull/59) and
+[the staging release](https://github.com/bolablg/skills/pull/60) passed CI.
+This collection release adds Agent Builder and aligns the Wlan package versions;
+the Wlan workflow and authentication configuration are unchanged.
+
+All 32 repository tests pass. Claude's collection, Wlan plugin, and additive
+marketplace validators pass; Gemini validates both root and packaged extensions.
+An isolated Codex marketplace installation of the collection and Codex-only
+plugin reports version 0.9.0. These are package checks, with no new authenticated
+Wlan runtime session claimed.
+
+The [trusted npm publication](https://github.com/bolablg/skills/actions/runs/46995144234)
+succeeded. The public `@bolablg/skills@0.9.0` archive was downloaded and its
+bundled installer installed Agent Builder into a temporary directory; all four
+skill resource files matched the released source. The self-contained
+`wlan-v0.9.0.tar.gz` compatibility archive is attached to the GitHub release,
+with its Gemini manifest at the archive root.
+
 ## 0.6.2: central iYANJU authentication
 
 New Wlan connections authenticate at `https://clerk.iyanju.com`. Codex,
