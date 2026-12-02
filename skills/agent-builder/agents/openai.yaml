@@ -1,4 +1,4 @@
 interface:
   display_name: "Agent Builder"
-  short_description: "Build modular agents from blueprint to verified code"
-  default_prompt: "Use $agent-builder to build an AI agent around models, tools, memory, and orchestration, with a design blueprint and behavioral tests."
+  short_description: "Human-led planning with AI-built agents and containers"
+  default_prompt: "Use $agent-builder to plan, scaffold, build, and evaluate my agent, then ask for my deployment destination if I have not specified one."
