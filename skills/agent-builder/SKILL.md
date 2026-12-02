@@ -1,6 +1,6 @@
 ---
 name: agent-builder
-description: Design, build, or refactor AI agent repositories around models, tools, memory, and orchestration, with a design blueprint, modular Python code, domain playbooks, and behavioral tests.
+description: Design, build, evaluate, and deploy AI agents with human-led planning and judgment, AI-driven scaffolding and code, and a human-chosen deployment destination.
 license: MIT
 ---
 
@@ -11,6 +11,29 @@ agree. Explain the design through two layers: the four conceptual building
 blocks and the files that implement them. Use this skill for building agent
 applications; a request to author a host's agent persona alone does not require
 an application scaffold.
+
+## Human-led judgment, AI-driven execution
+
+Keep the human responsible for business intent, authentic brand voice, acceptable
+behavior, and release decisions. The AI drafts artifacts, implements the agreed
+design, runs checks, and prepares evidence for those decisions.
+
+| Human-led judgment | AI-driven execution |
+| --- | --- |
+| **Plan (spec):** Define business goals, authentic brand voice, and safety boundaries in `.agents-cli-spec.md`. | **Scaffold (skeleton):** Generate the repository layout, dependency metadata, entry point, and project configuration. |
+| **Evaluate (rubrics):** Define what good means, review evaluation scores, and inspect failed cases before deciding readiness. | **Build (code):** Assemble model settings, system prompts, orchestration, and registered tool functions in `app/agent.py`; keep external tool implementations modular in `app/tools.py`. |
+| **Observe (audit):** Review live production logs and user interactions to identify unhandled issues. | **Deploy (container):** Build and verify the container image, then deliver it to the destination chosen by the human. |
+
+Follow the working cycle: human plan → AI scaffold/build → human evaluation →
+AI deployment when authorized → human observation → revised spec, rubrics,
+and regression cases. Start at the relevant stage for an existing project.
+Carry forward decisions already supplied by the human instead of asking again.
+Do not infer business priorities, brand identity, or tolerance for failures from
+an evaluation score alone.
+
+Read [lifecycle guidance](references/lifecycle.md) for evaluation, deployment,
+or production observation. Its [rubric template](assets/evaluation-rubric.md)
+helps the human define acceptance criteria and review case-level evidence.
 
 ## Start with the workflow
 
@@ -63,11 +86,13 @@ my-agent/
 └── tests/
 ```
 
-- **`.agents-cli-spec.md`** is the design blueprint. Adapt
+- **`.agents-cli-spec.md`** is the human-led design blueprint, including business
+  goals, authentic brand voice, and safety boundaries. Adapt
   [the blueprint template](assets/agents-cli-spec.md) to the task before
   implementation. Keep its decisions aligned with the resulting code.
-- **`app/agent.py`** owns the model boundary, context and memory lifecycle, and
-  orchestration. Make the model callable replaceable for offline tests.
+- **`app/agent.py`** assembles model settings, system prompts, registered tool
+  functions, context and memory lifecycle, and orchestration. Make the model
+  callable replaceable for offline tests.
 - **`app/tools.py`** owns external integrations, typed inputs/results, and a
   registry of allowed tools. Keep provider-specific I/O out of domain playbooks.
 - **`skills/`** holds domain playbooks loaded by the application when relevant.
@@ -106,6 +131,12 @@ required approval before execution. Verify uncertain writes before retrying.
 
 ## Verify and deliver
 
+Translate the human's definition of good into a versioned evaluation rubric.
+Run evaluations, report scores with case-level evidence, and present failed
+test cases for human inspection. Keep engineering checks and scored behavior
+evaluations distinct. Passing tests alone does not establish brand fit or
+business value; do not silently lower thresholds or waive safety failures.
+
 Use deterministic model/tool doubles to exercise the loop without paid API
 calls. Cover the representative success path, invalid or denied calls, tool
 failure, loop exhaustion, and memory isolation where applicable. Check that the
@@ -118,3 +149,12 @@ the run command, necessary configuration names, and any unresolved integration
 or production needs. Distinguish scaffold completion from a working integration.
 Do not deploy, publish, or add unrelated integrations merely because a scaffold
 can support them.
+
+When deployment is requested, ask the human to choose the destination if it has
+not already been specified: for example, a Docker repository, Cloud Run, or an
+artifact registry. A registry stores an image; a runtime runs the service.
+Prepare the container, checks, and concrete deployment plan before requesting
+any remaining authorization. Ship only to the selected, authorized target and
+verify the resulting image or service. After launch, make redacted logs and
+interaction evidence available for human audit, then turn reviewed issues into
+spec updates, rubric changes, and regression cases.
