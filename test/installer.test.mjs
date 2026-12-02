@@ -16,6 +16,7 @@ const repositoryRoot = path.resolve(path.dirname(fileURLToPath(import.meta.url))
 
 test("lists only portable cross-agent skills", async () => {
   assert.deepEqual(await listSkills(repositoryRoot), [
+    "agent-builder",
     "job-hunter",
     "product-challenger",
     "prostory",
