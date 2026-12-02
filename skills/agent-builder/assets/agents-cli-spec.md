@@ -6,9 +6,27 @@ with concrete decisions; mark intentional exclusions and unresolved needs. -->
 ## Outcome and scope
 
 - Agent name and intended user:
+- Human decision owner:
+- Business goal and measurable outcome:
 - Workflow and success criterion:
 - Representative request and expected result:
 - Constraints and excluded capabilities:
+
+## Human-led planning
+
+### Authentic brand voice
+
+- Intended audience, tone, and vocabulary:
+- Human-provided examples of authentic responses:
+- Phrases, claims, or behaviors to avoid:
+- Examples awaiting human review:
+
+### Safety boundaries
+
+- Allowed actions, prohibited actions, and escalation behavior:
+- Access scopes and side effects requiring approval:
+- Sensitive-data handling and user-interaction logging policy:
+- Human decisions already supplied and unresolved questions:
 
 ## Four building blocks
 
@@ -49,7 +67,7 @@ with concrete decisions; mark intentional exclusions and unresolved needs. -->
 | Path | Responsibility |
 | --- | --- |
 | `.agents-cli-spec.md` | This design blueprint |
-| `app/agent.py` | Model adapter, context/memory lifecycle, bounded orchestration |
+| `app/agent.py` | Model settings, system prompts, tool assembly, context/memory lifecycle, bounded orchestration |
 | `app/tools.py` | External tools, contracts, allowed-tool registry |
 | `skills/<domain>/SKILL.md` | Domain playbook; document how it is selected and loaded |
 | `tests/` | Behavioral verification with offline doubles |
@@ -75,3 +93,30 @@ files only to the extent required for the requested deliverable.
 - Offline check command:
 - Optional live smoke check, access required, and side effects:
 - Remaining limitations and production work:
+
+## Human-led evaluation
+
+- Rubric file/version and human-defined meaning of good:
+- Evaluation dataset/version and expected outcomes:
+- Score scale, thresholds, and mandatory safety gates:
+- Results, failed-case evidence, and limitations of automated grading:
+- Human review outcome, accepted tradeoffs, and unresolved failures:
+
+## AI-driven container deployment
+
+- Human-chosen destination, or question awaiting an answer:
+- Delivery type: image registry, running service, or both:
+- Registry/repository and immutable image tag or digest:
+- Runtime project/account, service, region, and network exposure, if applicable:
+- Container build and local smoke-check commands:
+- Configuration names and secret references (no secret values):
+- Concrete deployment command/plan and existing authorization:
+- Verification and rollback procedure:
+
+## Human-led production observation
+
+- Authorized log and user-interaction sources:
+- Redaction, access, retention, and review owner/cadence:
+- Review window, release/image version, and representative interactions:
+- Unhandled issues, severity, user impact, and supporting evidence:
+- Human triage and follow-up spec, rubric, or regression-test changes:

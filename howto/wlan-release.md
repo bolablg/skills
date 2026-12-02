@@ -1,5 +1,25 @@
 # Wlan Studio release record
 
+## 0.10.0: human-led Agent Builder lifecycle
+
+The [v0.10.0 collection release](https://github.com/bolablg/skills/releases/tag/v0.10.0)
+extends Agent Builder with human-led planning, rubric evaluation, and production
+audit, plus AI-driven scaffolding, implementation, and container deployment to a
+human-chosen destination. Wlan's generated package versions align with the
+collection; its workflow and authentication configuration are unchanged.
+
+Verification: all 32 repository tests pass. Skill validation, GitHub Skill
+publishing dry run, npm package inspection, Claude plugin/marketplace validation,
+and both Gemini extension validators pass. Isolated Codex collection and
+Codex-only plugin installations report 0.10.0; the collection includes all six
+Agent Builder resource files. These are package checks and do not claim a new
+authenticated Wlan session.
+
+Distribution uses the staging → main gate, the trusted npm workflow for
+[`@bolablg/skills@0.10.0`](https://www.npmjs.com/package/@bolablg/skills/v/0.10.0),
+and the self-contained `wlan-v0.10.0.tar.gz` compatibility archive attached to
+the GitHub release, with its Gemini manifest at the archive root.
+
 ## 0.9.0: Agent Builder collection release
 
 Published [v0.9.0](https://github.com/bolablg/skills/releases/tag/v0.9.0)
