@@ -1,0 +1,4 @@
+interface:
+  display_name: "Agent Builder"
+  short_description: "Build modular agents from blueprint to verified code"
+  default_prompt: "Use $agent-builder to build an AI agent around models, tools, memory, and orchestration, with a design blueprint and behavioral tests."

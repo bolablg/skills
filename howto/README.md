@@ -8,6 +8,7 @@ using the Skill over time. Keep portable runtime instructions in
 
 | Skill | Guide |
 | --- | --- |
+| Agent Builder | [How to use Agent Builder](agent-builder.md) |
 | Job Hunter | [How to use Job Hunter](job-hunter.md) |
 | Luna Maxing (Codex only) | [How to use Luna Maxing](luna-maxing.md) |
 | Product Challenger | [How to use Product Challenger](product-challenger.md) |

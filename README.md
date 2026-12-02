@@ -15,6 +15,7 @@ kept in a separate distribution root and are not exposed to other hosts.
 
 | Skill | Purpose | Status |
 | --- | --- | --- |
+| [Agent Builder](howto/agent-builder.md) | Build modular AI agents around models, tools, memory, and orchestration, from blueprint to behavioral tests. | Available |
 | [Job Hunter](howto/job-hunter.md) | Build a private candidate profile, research and apply to jobs safely, and connect with relevant recruiters. | Available |
 | [Luna Maxing](howto/luna-maxing.md) | Coordinate verified GPT-5.6 Luna Max work packets under a GPT-5.6 Sol aggregator. | Codex only |
 | [Wlan Studio](howto/wlan.md) | Discover styles, read authorized drafts, and check and submit rewrites through hosted MCP. | Available |
