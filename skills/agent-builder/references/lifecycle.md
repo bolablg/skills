@@ -3,6 +3,12 @@
 Use this reference for evaluation, container deployment, and production audit.
 Keep decisions linked to the design blueprint and the deployed release version.
 
+Maintain [the eight-field job record](../assets/task-brief.md) across each AI
+work item. The user-visible outcome and acceptance criteria define success;
+verification and evidence establish whether it was achieved. Carry unresolved
+issues forward into the next action instead of dropping them at a stage boundary.
+Use the same fields in the final handoff without expanding the user's scope.
+
 ## Plan and scaffold
 
 Capture the human's business outcome, authentic voice examples, and safety

@@ -1,5 +1,21 @@
 # Wlan Studio release record
 
+## 0.10.1: AI job completion framework
+
+The [v0.10.1 collection release](https://github.com/bolablg/skills/releases/tag/v0.10.1)
+adds the eight-field AI job contract to repository guidance, Agent Builder's
+instructions, its reusable task brief, and generated-agent design/runtime
+guidance. Completion requires verified acceptance criteria and supporting
+evidence; failed or blocked required checks remain unresolved.
+
+All 32 repository tests, skill validation, publishing dry run, package inspection,
+Claude plugin/marketplace checks, and both Gemini extension validators pass.
+Isolated Codex installs report 0.10.1 and include the new task brief. Wlan's
+generated versions align with the collection; workflow and authentication
+configuration are unchanged. Distribution uses staging → main, trusted npm
+publication of `@bolablg/skills@0.10.1`, and `wlan-v0.10.1.tar.gz` attached to
+the release with its Gemini manifest at the archive root.
+
 ## 0.10.0: human-led Agent Builder lifecycle
 
 The [v0.10.0 collection release](https://github.com/bolablg/skills/releases/tag/v0.10.0)

@@ -3,6 +3,23 @@
 Use this reference when implementing or reviewing the agent runtime. Adapt the
 contracts to the chosen SDK instead of imposing a new framework.
 
+## Make completion observable
+
+Carry the eight-field job contract from the design blueprint into the agent's
+task instructions and run state: task, user-visible outcome, acceptance criteria,
+expected files, dependencies and assumptions, verification, evidence of completion,
+and unresolved issues. Keep evidence as concise facts and artifact references,
+not private reasoning. Where the application produces no files, record that
+explicitly rather than generating unrelated artifacts.
+
+Define completion using observable criteria appropriate to the task. Tool success
+alone does not prove the user-visible outcome: verify the resulting artifact,
+external state, or behavior when the criterion requires it. Keep unresolved
+criteria attached to incomplete/error results; a model's final-answer signal
+must not silently clear them. Test at least a successful task with supporting
+evidence and a task whose required check fails or cannot run. The latter must
+remain incomplete with an explicit issue.
+
 ## Keep the boundaries replaceable
 
 The model adapter accepts instructions, bounded conversation state, and tool
