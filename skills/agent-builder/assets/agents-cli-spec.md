@@ -3,6 +3,27 @@
 <!-- Copy to the target repository as .agents-cli-spec.md. Replace the prompts
 with concrete decisions; mark intentional exclusions and unresolved needs. -->
 
+## AI job completion framework
+
+Use this contract for every AI job. Fill planning fields before execution and
+update actual verification, evidence, and unresolved issues at handoff. Keep
+the generated agent's task state/instructions aligned with the same fields.
+
+```text
+Task:
+User-visible outcome:
+Acceptance criteria:
+Expected files:
+Dependencies and assumptions:
+Verification:
+Evidence of completion:
+Unresolved issues:
+```
+
+Define observable pass conditions, verify the requested outcome, and retain
+evidence for each required condition. Use `None` or `Not applicable` where
+accurate. Required failed, blocked, or unrun checks prevent full completion.
+
 ## Outcome and scope
 
 - Agent name and intended user:

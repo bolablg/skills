@@ -23,6 +23,30 @@ The human owns the judgments; the AI implements the decisions and prepares the
 evidence. Production findings feed back into the spec, rubrics, and regression
 tests.
 
+## Give every AI job a completion contract
+
+Use this framework for a whole agent build or an individual scaffold, code,
+evaluation, deployment, or audit job:
+
+```text
+Task:
+User-visible outcome:
+Acceptance criteria:
+Expected files:
+Dependencies and assumptions:
+Verification:
+Evidence of completion:
+Unresolved issues:
+```
+
+Start with [the task brief template](../skills/agent-builder/assets/task-brief.md).
+Define observable success before implementation. The builder fills reasonable
+details from your request and existing context, tracks assumptions, and updates
+the record with actual verification and evidence. It uses the same fields in
+the handoff and carries the contract into generated-agent task instructions.
+No-file jobs can say `Not applicable` under expected files. Failed or blocked
+required checks remain visible; writing the code alone does not complete the job.
+
 ## Start a build
 
 Install through the collection's [installation instructions](../README.md),

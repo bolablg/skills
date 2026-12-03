@@ -1,5 +1,30 @@
 # Iyanju Agentory guidance
 
+## AI job completion framework
+
+For every AI job in this repository, define and maintain these fields from
+planning through final handoff. Scale detail to the job; use `None` or
+`Not applicable` when accurate instead of inventing files or dependencies.
+
+```text
+Task:
+User-visible outcome:
+Acceptance criteria:
+Expected files:
+Dependencies and assumptions:
+Verification:
+Evidence of completion:
+Unresolved issues:
+```
+
+Define observable acceptance criteria before implementing. Separate assumptions
+from confirmed dependencies. Verify the user-visible outcome, record actual
+results and evidence, and report failed or blocked checks as unresolved issues.
+Do not claim full completion while required acceptance criteria remain unmet.
+Use the same fields in the final handoff, with links or references where useful.
+
+## Repository conventions
+
 - Keep portable skills in `skills/<skill-name>/` and Codex-only skills in the
   shared `.codex-plugin/plugins/iyanju-codex/skills/<skill-name>/`; the folder name and
   `SKILL.md` frontmatter `name` must match. Never expose a Codex-only skill
