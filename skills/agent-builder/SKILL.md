@@ -12,6 +12,41 @@ blocks and the files that implement them. Use this skill for building agent
 applications; a request to author a host's agent persona alone does not require
 an application scaffold.
 
+## Completion contract for every AI job
+
+Use this framework for every AI job, including scaffold, build, evaluation,
+deployment, and audit work. Fill it before execution, keep it aligned with the
+work, and use the same fields in the final handoff:
+
+```text
+Task:
+User-visible outcome:
+Acceptance criteria:
+Expected files:
+Dependencies and assumptions:
+Verification:
+Evidence of completion:
+Unresolved issues:
+```
+
+Adapt [the task brief template](assets/task-brief.md). Define observable
+acceptance criteria and how each will be checked. List expected artifacts
+without creating unnecessary files; use `None` or `Not applicable` when accurate.
+Separate confirmed dependencies from assumptions. Reuse the user's existing
+criteria and authorization; the framework does not add a new approval step.
+
+At handoff, replace planned checks with actual results and link the resulting
+files, test output, release, image digest, endpoint, or other relevant evidence.
+Do not equate files being written or commands being issued with the requested
+outcome working. Required failed, blocked, or unrun checks remain unresolved;
+claim full completion only when the required criteria are satisfied. Keep the
+record concise for small jobs.
+
+Carry this contract into `.agents-cli-spec.md` and the generated agent's task
+state/instructions so its AI jobs follow the same discipline. Present only
+task-relevant details to the application's end user; keep file and execution
+evidence in the task record when those details do not help that user.
+
 ## Human-led judgment, AI-driven execution
 
 Keep the human responsible for business intent, authentic brand voice, acceptable
@@ -149,6 +184,10 @@ the run command, necessary configuration names, and any unresolved integration
 or production needs. Distinguish scaffold completion from a working integration.
 Do not deploy, publish, or add unrelated integrations merely because a scaffold
 can support them.
+
+Reconcile the job's acceptance criteria with its actual verification and evidence
+before closing it. Record unresolved issues explicitly; write `None` only when
+no required work or material uncertainty remains.
 
 When deployment is requested, ask the human to choose the destination if it has
 not already been specified: for example, a Docker repository, Cloud Run, or an
